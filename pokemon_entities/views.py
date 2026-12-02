@@ -69,6 +69,18 @@ def show_pokemon(request, pokemon_id):
         'entities': entities,
     }
 
+    if pokemon.previous_evolution:
+        prev_img_url = (
+            request.build_absolute_uri(pokemon.previous_evolution.image.url)
+            if pokemon.previous_evolution.image
+            else ''
+        )
+        requested_pokemon['previous_evolution'] = {
+            'pokemon_id': pokemon.previous_evolution.id,
+            'title_ru': pokemon.previous_evolution.title,
+            'img_url': prev_img_url,
+        }
+
     return render(request, 'pokemon.html', context={
         'pokemon': requested_pokemon,
         'moscow_center': MOSCOW_CENTER,
