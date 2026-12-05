@@ -1,5 +1,6 @@
 from django.db import models
 
+
 class Pokemon(models.Model):
     title = models.CharField('название', max_length=200)
     title_en = models.CharField('название на английском', max_length=200, blank=True)
@@ -24,6 +25,7 @@ class PokemonEntity(models.Model):
         Pokemon,
         verbose_name='покемон',
         on_delete=models.CASCADE,
+        related_name='entities',
     )
     lat = models.FloatField('широта')
     lon = models.FloatField('долгота')
