@@ -45,8 +45,7 @@ def show_all_pokemons(request):
 def show_pokemon(request, pokemon_id):
     pokemon = get_object_or_404(Pokemon, id=pokemon_id)
     now = localtime()
-    active_entities = PokemonEntity.objects.filter(
-        pokemon=pokemon,
+    active_entities = pokemon.entities.filter(
         appeared_at__lte=now,
         disappeared_at__gte=now,
     )
